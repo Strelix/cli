@@ -1,0 +1,53 @@
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build and packaging
+build/
+dist/
+*.egg-info/
+*.egg
+*.eggs/
+.installed.cfg
+*.manifest
+
+# PyInstaller
+*.spec
+
+# Logs and coverage
+*.log
+.coverage
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.dmypy.json
+.pytest_cache/
+.cache/
+coverage.xml
+
+# IDE and editor stuff
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+
+# macOS / system
+.DS_Store
+Thumbs.db
+
+# Local config files
+*.env
+*.local
+*.json
+
+# Pip wheel cache
+*.whl
+pip-wheel-metadata/
