@@ -64,8 +64,8 @@ def listen(subdomain, port, base_url):
 
     save_config(cfg)
 
-    click.echo(f"Listening on subdomain: {subdomain}.hook.strelix.dev -> localhost:{port}")
-    click.echo(f"Webhook server: {base_url}\nPress Ctrl+C to stop.\n")
+    click.echo(f"Listening on subdomain: https://{subdomain}.hook.strelix.dev -> localhost:{port}")
+    click.echo(f"\nPress Ctrl+C to stop.\n")
 
     last_id = None
 
