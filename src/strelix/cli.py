@@ -38,15 +38,10 @@ def cli():
 @click.option('--port', type=int, help="Local port to forward deliveries to")
 @click.option('--base-url', help="Base URL of the webhook server (overrides config)")
 @click.version_option(__version__, prog_name="strelix")
-def listen(subdomain, port, base_url, version):
+def listen(subdomain, port, base_url):
     """
     Listen for deliveries and forward to localhost:<port>
     """
-
-    if version:
-        click.echo(f"Strelix v{__version__}")
-        return
-
     cfg = load_config()
 
     if base_url:
