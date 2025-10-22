@@ -86,7 +86,7 @@ def listen(subdomain, port, base_url):
 
             for d in deliveries:
                 delivery_id = d['id']
-                path = d.get('path', '')
+                path = d.get('path', '/')
                 forward_url = f"http://localhost:{port}/{path}"
                 click.echo(f"[{delivery_id}] Forwarding {d['method']} {path} -> {forward_url}")
 
