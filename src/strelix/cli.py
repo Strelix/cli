@@ -6,7 +6,7 @@ import random
 from strelix.__version__ import __version__
 
 from .config import load_config, save_config, get_base_url
-
+from .oauth import get_valid_access_token
 
 RANDOM_WORD_LIST = [
     "apple", "banana", "cherry", "dog", "cat", "fish",
@@ -35,6 +35,16 @@ def cli(ctx, base_url, verbose):
         "verbose": verbose,
     }
 
+
+@cli.group()
+def sync():
+    """Sync files with your Strelix cloud."""
+    pass
+
+from strelix.commands.sync import pull, push
+
+sync.add_command(pull)
+sync.add_command(push)
 
 @cli.command()
 @click.pass_context

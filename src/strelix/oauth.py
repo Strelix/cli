@@ -23,6 +23,51 @@ def generate_pkce_pair():
     challenge = base64.urlsafe_b64encode(digest).decode().rstrip("=")
     return verifier, challenge
 
+def token_expired(cfg):
+    return not cfg.get("expires_at") or time.time() > cfg.get("expires_at")
+
+def get_valid_access_token():
+    cfg = load_config()
+
+    if not cfg.get("access_token"):
+        click.echo("No access token found. Run `strelix login` to log in.")
+        return None
+
+    if not token_expired(cfg):
+        return cfg["access_token"]
+
+    refresh_token = cfg.get("refresh_token")
+
+    if not refresh_token:
+        click.echo("No refresh token found. Run `strelix login` to log in.")
+        return None
+
+    resp = requests.post(
+        f"{get_base_url()}{TOKEN_ENDPOINT}",
+        headers={"Content-Type": "application/json"},
+        data=json.dumps({
+            "grant_type": "refresh_token",
+            "refresh_token": refresh_token,
+            "client_id": CLIENT_ID,
+        })
+    )
+
+    if resp.status_code != 200:
+        click.echo(f"Failed to refresh token. Please run `strelix login` again")
+        return None
+
+    tk = resp.json()
+    cfg["access_token"] = tk["access_token"]
+
+    if refresh_token := tk.get("refresh_token"):
+        cfg["refresh_token"] = refresh_token
+
+    cfg["expires_at"] = time.time() + tk.get("expires_in", 3600)
+
+    save_config(cfg)
+
+    return cfg["access_token"]
+
 class OAuthCallbackHandler(BaseHTTPRequestHandler):
     code = None
     def do_GET(self):
